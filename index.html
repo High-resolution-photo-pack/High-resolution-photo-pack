@@ -1,34 +1,128 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hello</title>
-    <style>
-        body {
-            margin: 0;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background-color: #f0f0f0;
-            font-family: Arial, sans-serif;
-        }
-        
-        h1 {
-            font-size: 8rem;
-            color: #333;
-            text-align: center;
-        }
-        
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 4rem;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1000+ High-Res Photo Pack</title>
+  <style>
+    /* reset styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0a0c10;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    /* main container */
+    .container {
+      max-width: 700px;
+      width: 100%;
+      text-align: center;
+    }
+
+    /* large title */
+    .main-title {
+      font-size: clamp(3rem, 12vw, 6rem);
+      font-weight: 800;
+      color: white;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+
+    /* price info */
+    .price {
+      font-size: 1.25rem;
+      color: #aaa;
+      margin-bottom: 2.5rem;
+      font-weight: 500;
+    }
+
+    .price span {
+      color: #f5b042;
+      font-weight: 700;
+    }
+
+    /* button container — strictly centered */
+    .button-center {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0 auto;
+    }
+
+    /* button styles */
+    .cc-payment-button {
+      display: inline-block;
+      min-width: 280px;
+    }
+
+    /* light hover effect */
+    .cc-payment-button:hover {
+      opacity: 0.95;
+      transform: scale(1.01);
+      transition: all 0.2s ease;
+    }
+
+    /* footer */
+    .footer {
+      margin-top: 2.5rem;
+      font-size: 0.7rem;
+      color: #5a6a7a;
+    }
+  </style>
 </head>
 <body>
-    <h1>Hello</h1>
+  <div class="container">
+    <!-- large text: 1000+ High-Res Photo Pack -->
+    <div class="main-title">
+      1000+ High-Res<br>Photo Pack
+    </div>
+    
+    <!-- price and brief description -->
+    <div class="price">
+      🔥 <span>9 USDT</span> · instant download
+    </div>
+    
+    <!-- button strictly centered -->
+    <div class="button-center">
+      <button class="cc-payment-button"></button>
+    </div>
+    
+    <div class="footer">
+      secure payment via CryptoCloud
+    </div>
+  </div>
+
+  <!-- CryptoCloud widget script -->
+  <script defer src="https://cdn.cryptocloud.plus/widget/v1/widget.js"></script>
+  <script>
+    // wait for DOM to fully load
+    document.addEventListener("DOMContentLoaded", function() {
+      // check if widget is loaded and available
+      if (window.CryptoCloudWidget) {
+        // create payment button with specified parameters
+        window.CryptoCloudWidget.CreateInvoiceButton({
+            size: "large",           // button size: large
+            template: "variant1:white", // white theme
+            text: "Pay with crypto",    // button text
+            amount: 9,                  // payment amount
+            currency: "USD",            // currency
+            shop_id: "XEl95dG4ijiuuzYH", // shop identifier
+            locale: "en",               // interface language
+          }).mount('.cc-payment-button'); // mount button to the specified container
+      }
+    });
+  </script>
 </body>
 </html>
